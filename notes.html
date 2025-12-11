@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kora Books – Notes</title>
+<style>
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    background: 
+        linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+        url("https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+header {
+    background: #26264F;
+    color: white;
+    padding: 25px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+header .logo {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.nav-links ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 30px;
+}
+
+.nav-links ul li {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+}
+
+.nav-links ul li img.guest {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: white;
+    color: #333;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    display: none;
+    flex-direction: column;
+    min-width: 120px;
+    z-index: 1000;
+}
+
+.profile-dropdown a {
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.profile-dropdown a:hover {
+    background: #f2f2f2;
+}
+
+.container {
+    display: flex;
+    margin: 40px;
+    gap: 30px;
+}
+
+.left-box {
+    width: 40%;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.left-box h2 {
+    margin-top: 0;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    font-size: 15px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+}
+
+/* File Input Box */
+.file-input-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    border: 2px dashed #bbb;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    background: #f9f9f9;
+    transition: 0.3s;
+}
+
+.file-input-wrapper:hover {
+    border-color: #888;
+    background: #f0f0f0;
+}
+
+.file-input-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.file-input-wrapper input[type=file] {
+    font-size: 100px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    margin-top: 8px;
+    background-color: #26264F;
+}
+
+button.buy {
+    background: #1e88e5;
+}
+
+button.delete {
+    background: #d32f2f;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.right-box {
+    width: 60%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.note-card {
+    width: 220px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.note-card h3 {
+    margin: 0 0 5px;
+}
+
+.note-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.note-images img {
+    width: 48%;
+    border-radius: 6px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Kora Books</div>
+<div class="nav-links">
+<ul>
+<li onclick="window.location='index.html'">Home</li>
+<li onclick="window.location='sell.html'">Sell Books</li>
+<li onclick="window.location='notes.html'">Notes</li>
+<li id="guestContainer">
+<img class="guest" src="https://i.pinimg.com/originals/02/72/35/02723528ae01d17bbf67ccf6b8da8a6b.jpg" onclick="toggleDropdown()">
+<div class="profile-dropdown" id="profileDropdown">
+<a href="profile.html">Profile</a>
+<a href="login.html">Logout</a>
+</div>
+</li>
+</ul>
+</div>
+</header>
+
+<div class="container">
+<div class="left-box">
+<h2>Create a Note</h2>
+<input type="text" id="noteTitle" placeholder="Enter note title">
+<input type="number" id="notePrice" placeholder="Enter note price">
+
+<div class="file-input-wrapper" id="fileWrapper">
+    <span id="fileText">Click to select images</span>
+    <input type="file" id="noteImages" accept="image/*" multiple>
+</div>
+
+<button onclick="addNote()">Add Note</button>
+</div>
+<div class="right-box" id="notesContainer"></div>
+</div>
+
+<script>
+let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+function showNotes() {
+    const container = document.getElementById("notesContainer");
+    if(notes.length === 0) {
+        container.innerHTML = "<h2 style='width:100%;text-align:center;color:#555;'>No notes added yet 📚</h2>";
+        return;
+    }
+    container.innerHTML = notes.map((note,i) => `
+        <div class="note-card">
+            <div class="note-images">
+                ${note.images.map(img => `<img src="${img}">`).join('')}
+            </div>
+            <h3>${note.title}</h3>
+            <p><b>₹${note.price}</b></p>
+            <button class="buy" onclick="buyNote(${i})">Buy</button>
+            <button class="delete" onclick="deleteNote(${i})">Delete</button>
+        </div>
+    `).join('');
+}
+
+const noteImagesInput = document.getElementById("noteImages");
+const fileWrapper = document.getElementById("fileWrapper");
+
+noteImagesInput.addEventListener("change", function() {
+    fileWrapper.innerHTML = '';
+    const files = Array.from(noteImagesInput.files);
+    files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            fileWrapper.appendChild(img);
+        }
+        reader.readAsDataURL(file);
+    });
+    fileWrapper.appendChild(noteImagesInput);
+});
+
+function addNote() {
+    const title = document.getElementById("noteTitle").value.trim();
+    const price = document.getElementById("notePrice").value.trim();
+    const files = Array.from(document.getElementById("noteImages").files);
+
+    if(!title || !price || files.length === 0) {
+        alert("Please fill all fields and choose at least 1 image");
+        return;
+    }
+
+    let images = [];
+    let loaded = 0;
+
+    files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+            images.push(e.target.result);
+            loaded++;
+            if(loaded === files.length) {
+                notes.push({title, price, images});
+                localStorage.setItem("notes", JSON.stringify(notes));
+                showNotes();
+                document.getElementById("noteTitle").value = "";
+                document.getElementById("notePrice").value = "";
+                document.getElementById("noteImages").value = "";
+                fileWrapper.innerHTML = '<span id="fileText">Click to select images</span>';
+                fileWrapper.appendChild(noteImagesInput);
+            }
+        }
+        reader.readAsDataURL(file);
+    });
+}
+
+function deleteNote(i) {
+    notes.splice(i,1);
+    localStorage.setItem("notes",JSON.stringify(notes));
+    showNotes();
+}
+
+function buyNote(i) {
+    localStorage.setItem("selectedBook", JSON.stringify(notes[i]));
+    window.location.href = "buy.html";
+}
+
+function toggleDropdown() {
+    const dropdown = document.getElementById("profileDropdown");
+    dropdown.style.display = dropdown.style.display === "flex" ? "none" : "flex";
+}
+
+document.addEventListener("click", function(event){
+    const guest = document.getElementById("guestContainer");
+    const dropdown = document.getElementById("profileDropdown");
+    if(!guest.contains(event.target)) dropdown.style.display="none";
+});
+
+showNotes();
+</script>
+
+</body>
+</html>

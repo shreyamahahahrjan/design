@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Register – Kora Books</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #121212;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.container {
+    background: #1c1c1c;
+    padding: 40px;
+    border-radius: 12px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    color: white;
+}
+.container h2 {
+    margin-bottom: 20px;
+}
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: none;
+    background: #2c2c2c;
+    color: white;
+    font-size: 14px;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #7c00ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+button:hover {
+    opacity: 0.9;
+}
+.toggle-link {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #ccc;
+}
+.toggle-link a {
+    color: #7c00ff;
+    text-decoration: none;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="formContainer">
+    <h2>Register</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="register()">Register</button>
+    <div class="toggle-link">
+        Already have an account? <a onclick="showLogin()">Login</a>
+    </div>
+</div>
+
+<script>
+function showLogin() {
+    document.getElementById('formContainer').innerHTML = `
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <div class="toggle-link">
+            Don't have an account? <a onclick="showRegister()">Register</a>
+        </div>
+    `;
+}
+
+function showRegister() {
+    document.getElementById('formContainer').innerHTML = `
+        <h2>Register</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="register()">Register</button>
+        <div class="toggle-link">
+            Already have an account? <a onclick="showLogin()">Login</a>
+        </div>
+    `;
+}
+
+function register() {
+    const username = document.getElementById("username").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if(!username || !email || !password) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    window.location.href = "index.html";
+}
+
+function login() {
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    if(!email || !password) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

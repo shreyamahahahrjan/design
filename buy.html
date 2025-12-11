@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy Book – Kora Books</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: 
+        linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+        url("https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+header {
+    background: #26264F;
+    color: white;
+    padding: 25px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+header .logo {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.nav-links ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 30px;
+}
+
+.nav-links ul li {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.nav-links ul li:hover {
+    opacity: 0.6;
+}
+
+.nav-links ul li img.guest {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.container {
+    display: flex;
+    width: 80%;
+    margin: 60px auto;
+    gap: 60px;
+    justify-content: center;
+    align-items: center;
+}
+
+.book-image {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+}
+
+.book-image img {
+    width: 85%;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.book-info {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.book-info h1 {
+    font-size: 38px;
+    margin: 0 0 15px;
+}
+
+.price-tag {
+    font-size: 28px;
+    color: #2c2c54;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.book-desc {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.buy-button {
+    background: #28a745;
+    padding: 18px 30px;
+    font-size: 22px;
+    color: white;
+    border: none;
+    width: 260px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.buy-button:hover {
+    opacity: 0.8;
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: white;
+    color: #333;
+    min-width: 120px;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    flex-direction: column;
+    z-index: 10;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+}
+
+.profile-dropdown a:hover {
+    background: #f0f0f0;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Kora Books</div>
+    <div class="nav-links">
+        <ul>
+            <li onclick="window.location='index.html'">Home</li>
+            <li onclick="window.location='sell.html'">Sell Books</li>
+            <li onclick="window.location='notes.html'">Notes</li>
+            <li id="guestContainer">
+                <img class="guest" src="https://i.pinimg.com/originals/02/72/35/02723528ae01d17bbf67ccf6b8da8a6b.jpg" onclick="toggleDropdown()">
+                <div class="profile-dropdown" id="profileDropdown">
+                    <a href="profile.html">Profile</a>
+                    <a href="login.html">Logout</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<div class="container" id="bookView"></div>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search)
+const bookIndex = urlParams.get("book")
+const selectedBook = JSON.parse(localStorage.getItem("selectedBook"))
+const books = JSON.parse(localStorage.getItem("books")) || []
+
+let book = null
+
+if (bookIndex !== null && books[bookIndex]) {
+    book = books[bookIndex]
+} else if (selectedBook) {
+    book = selectedBook
+}
+
+const bookView = document.getElementById("bookView")
+
+if (!book) {
+    bookView.innerHTML = "<h2>Book not found.</h2>"
+} else {
+    bookView.innerHTML = `
+        <div class="book-image">
+            <img src="${book.image}">
+        </div>
+        <div class="book-info">
+            <h1>${book.title}</h1>
+            <div class="price-tag">₹${book.price}</div>
+            <div class="book-desc">
+                ${book.description || "No description available."}
+            </div>
+            <button class="buy-button" onclick="completePurchase()">Buy Now</button>
+        </div>
+    `
+}
+
+function completePurchase() {
+    alert("Purchase Complete hooray")
+}
+
+function toggleDropdown() {
+    const dropdown = document.getElementById("profileDropdown")
+    dropdown.style.display = dropdown.style.display === "flex" ? "none" : "flex"
+}
+
+document.addEventListener("click", function(e) {
+    const container = document.getElementById("guestContainer")
+    const dropdown = document.getElementById("profileDropdown")
+    if (!container.contains(e.target)) {
+        dropdown.style.display = "none"
+    }
+})
+</script>
+
+</body>
+</html>

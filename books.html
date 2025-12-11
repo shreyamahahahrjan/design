@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kora Books – Search Books</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: 
+        linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+        url("https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+header {
+    background: #26264F;
+    color: white;
+    padding: 25px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+header .logo {
+    font-size: 30px;
+    font-weight: 700;
+}
+.nav-links ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 30px;
+}
+.nav-links ul li {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.nav-links ul li:hover {
+    opacity: 0.6;
+}
+.nav-links ul li img.guest {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.search-area {
+    padding: 20px;
+    background: #4a4a7a;
+    display: flex;
+    justify-content: center;
+}
+#searchBar {
+    width: 350px;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    background: white;
+}
+.hero {
+    height: 300px;
+    background: url('https://images.unsplash.com/photo-1512820790803-83ca734da794') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    text-align: center;
+}
+.hero-text h1 { 
+    color: white; 
+    font-size: 40px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.8); 
+    margin: 0; 
+}
+.hero-text p { 
+    color: #f0f0f0; 
+    font-size: 16px; 
+    margin-top: 10px; 
+    line-height: 1.6; 
+    max-width: 700px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.7); 
+}
+.container {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+.book {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: 0.2s;
+}
+.book:hover {
+     transform: scale(1.05);
+}
+.book img {
+     width: 100%; 
+     height: 220px; 
+     object-fit: cover; 
+     border-radius: 8px;
+}
+.title { 
+    font-weight: bold; 
+    margin-top: 8px; 
+}
+.price { 
+    color: #2c2c54; 
+    margin-top: 5px; 
+    font-weight: bold; 
+}
+button { 
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: none;
+    background: #26264F; 
+    color: white; 
+    border-radius: 6px;
+    cursor: pointer; 
+}
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: white;
+    color: #333;
+    min-width: 120px;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    flex-direction: column;
+    z-index: 10;
+}
+.profile-dropdown a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+}
+.profile-dropdown a:hover {
+    background: #f0f0f0;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Kora Books</div>
+    <div class="nav-links">
+        <ul>
+            <li onclick="window.location='index.html'">Home</li>
+            <li onclick="window.location='sell.html'">Sell Books</li>
+            <li onclick="window.location='notes.html'">Notes</li>
+            <li id="guestContainer">
+                <img class="guest" src="https://i.pinimg.com/originals/02/72/35/02723528ae01d17bbf67ccf6b8da8a6b.jpg" onclick="toggleDropdown()">
+                <div class="profile-dropdown" id="profileDropdown">
+                    <a href="profile.html">Profile</a>
+                    <a href="login.html">Logout</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<div class="search-area">
+    <input type="text" id="searchBar" placeholder="Search for a book...">
+</div>
+
+<div class="hero">
+    <div class="hero-text">
+        <h1>Books for every taste and interest</h1>
+        <p>Discover stories that open doors to new worlds. Every page invites you to explore, imagine, and fall in love with reading again.</p>
+    </div>
+</div>
+
+<div class="container" id="bookContainer"></div>
+
+<script>
+const bookContainer = document.getElementById("bookContainer");
+let books = JSON.parse(localStorage.getItem("books")) || [];
+
+function showBooks() {
+    bookContainer.innerHTML = "";
+    if (books.length === 0) {
+        bookContainer.innerHTML = `<h2 style="grid-column:1/-1;text-align:center;color:#555;">No books added yet 📚</h2>`;
+        return;
+    }
+    books.forEach((book,index)=>{
+        bookContainer.innerHTML += `
+        <div class="book" data-title="${book.title}">
+            <img src="${book.image}">
+            <div class="title">${book.title}</div>
+            <div class="price">Rs ${book.price}</div>
+<button onclick='selectBook(${index})'>Buy</button>
+
+        </div>`;
+    });
+}
+showBooks();
+
+document.getElementById("searchBar").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+        const search = this.value.toLowerCase();
+        document.querySelectorAll(".book").forEach(book=>{
+            const title = book.getAttribute("data-title").toLowerCase();
+            book.style.display = title.includes(search) ? "block" : "none";
+        });
+    }
+    if(e.key === "Escape"){
+        this.value = "";
+        document.querySelectorAll(".book").forEach(book=> book.style.display="block");
+    }
+});
+
+function toggleDropdown() {
+    const dropdown = document.getElementById("profileDropdown");
+    dropdown.style.display = dropdown.style.display === "flex" ? "none" : "flex";
+}
+
+document.addEventListener("click", function(e) {
+    const container = document.getElementById("guestContainer");
+    const dropdown = document.getElementById("profileDropdown");
+    if (!container.contains(e.target)) {
+        dropdown.style.display = "none";
+    }
+});
+function selectBook(index) {
+    localStorage.setItem("selectedBook", JSON.stringify(books[index]));
+    window.location.href = "buy.html";
+}
+
+</script>
+
+</body>
+</html>

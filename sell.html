@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sell Books – Kora Books</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: 
+        linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0.95)),
+        url("https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+header {
+    background: #26264F;
+    color: white;
+    padding: 25px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    border-bottom: 3px solid #444;
+}
+
+header .logo {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-links ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 30px;
+}
+
+.nav-links ul li {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.nav-links ul li:hover {
+    color: #888;
+}
+
+.nav-links ul li img.guest {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.container {
+    width: 400px;
+    max-width: 90%;
+    margin: 50px auto 100px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    border-top: 5px solid #444;
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    color: #26264F;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+label {
+    font-weight:600; 
+    margin-top:15px; 
+    display:block; 
+    color:#555; 
+}
+
+input, select, textarea, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+textarea { 
+    resize: vertical; 
+    min-height: 80px; 
+}
+
+button {
+    margin-top: 20px;
+    background: #26264F;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    border: none;
+}
+
+button:hover { 
+    background: #444; 
+    transform: scale(1.03); 
+}
+
+.save {
+    display: block;
+    margin: 30px auto;
+    background: #26264F;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 12px;
+}
+
+.save:hover { 
+    background:#444; 
+    transform: scale(1.05); 
+}
+
+.select-btn {
+    display: block;
+    margin: 15px auto 0 auto;
+    background: #555;
+    color: white;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.select-btn:hover {
+    background: #444;
+    transform: scale(1.05);
+}
+
+/* Custom File Input with smaller preview */
+.file-input-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    border: 2px dashed #ccc;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 8px;
+    background: #f9f9f9;
+    transition: 0.3s;
+}
+
+.file-input-wrapper:hover {
+    border-color: #888;
+    background: #f0f0f0;
+}
+
+.file-input-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.file-input-wrapper input[type=file] {
+    font-size: 100px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: white;
+    color: #333;
+    min-width: 120px;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    flex-direction: column;
+    z-index: 10;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+}
+
+.profile-dropdown a:hover {
+    background: #f0f0f0;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Kora Books</div>
+    <div class="nav-links">
+        <ul>
+            <li onclick="window.location='index.html'">Home</li>
+            <li onclick="window.location='sell.html'">Sell Books</li>
+            <li onclick="window.location='notes.html'">Notes</li>
+            <li id="guestContainer">
+                <img class="guest" src="https://i.pinimg.com/originals/02/72/35/02723528ae01d17bbf67ccf6b8da8a6b.jpg" onclick="toggleDropdown()">
+                <div class="profile-dropdown" id="profileDropdown">
+                    <a href="profile.html">Profile</a>
+                    <a href="login.html">Logout</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<div class="container">
+    <h2>Sell Your Book</h2>
+
+    <label>Book Image</label>
+    <div class="file-input-wrapper" id="fileWrapper">
+        <span id="fileText">Click to select image</span>
+        <input type="file" id="imageInput" accept="image/*">
+    </div>
+
+    <label>Book Title</label>
+    <input type="text" id="titleInput" placeholder="Enter book title">
+
+    <label>Category</label>
+    <select id="categoryInput">
+        <option value="">Select Category</option>
+        <option value="Fiction">Fiction</option>
+        <option value="Academic">Academic</option>
+        <option value="Comics">Comics</option>
+        <option value="Notes">Notes</option>
+    </select>
+
+    <label>Price</label>
+    <input type="number" id="priceInput" placeholder="Enter price">
+
+    <label>Description (optional)</label>
+    <textarea id="descriptionInput" placeholder="Add details about your book"></textarea>
+
+    <button onclick="submitBook()">Submit</button>
+    <button class="select-btn" onclick="window.location.href='preview.html'">Select</button>
+</div>
+
+<button class="save" onclick="goToBooks()">Your Books</button>
+
+<script>
+const fileInput = document.getElementById("imageInput")
+const fileWrapper = document.getElementById("fileWrapper")
+const fileText = document.getElementById("fileText")
+
+fileInput.addEventListener("change", function() {
+    const file = this.files[0]
+    if (file) {
+        const reader = new FileReader()
+        reader.onload = function(e) {
+            fileWrapper.innerHTML = `<img src="${e.target.result}" alt="Book Image">`
+            fileWrapper.appendChild(fileInput)
+        }
+        reader.readAsDataURL(file)
+    } else {
+        fileWrapper.innerHTML = '<span id="fileText">Click to select image</span>'
+        fileWrapper.appendChild(fileInput)
+    }
+})
+
+function submitBook() {
+    const title = document.getElementById("titleInput").value
+    const price = document.getElementById("priceInput").value
+    const category = document.getElementById("categoryInput").value
+    const description = document.getElementById("descriptionInput").value
+    const imageFile = document.getElementById("imageInput").files[0]
+
+    if (!title || !price || !category || !imageFile) {
+        alert("Please fill all required fields.")
+        return
+    }
+
+    const reader = new FileReader()
+    reader.onload = function(e) {
+        const imageUrl = e.target.result
+        let books = JSON.parse(localStorage.getItem("books")) || []
+        books.push({title, price, category, description, image: imageUrl})
+        localStorage.setItem("books", JSON.stringify(books))
+        window.location.href = "books.html"
+    }
+    reader.readAsDataURL(imageFile)
+}
+
+function goToBooks() {
+    window.location.href = "books.html"
+}
+
+function toggleDropdown() {
+    const dropdown = document.getElementById("profileDropdown")
+    dropdown.style.display = dropdown.style.display === "flex" ? "none" : "flex"
+}
+
+document.addEventListener("click", function(e) {
+    const container = document.getElementById("guestContainer")
+    const dropdown = document.getElementById("profileDropdown")
+    if (!container.contains(e.target)) {
+        dropdown.style.display = "none"
+    }
+})
+</script>
+
+</body>
+</html>
